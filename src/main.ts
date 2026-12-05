@@ -4,6 +4,8 @@ import { AppModule } from './app.module';
 const DEFAULT_ORIGINS = [
   'https://pauloroberto.cloud',
   'https://www.pauloroberto.cloud',
+  'https://paulo-roberto.com',
+  'https://www.paulo-roberto.com',
   'https://portifolio-xi-paulo-roberto.vercel.app',
   'https://portiforio-xi.vercel.app',
   'https://ovotech.vercel.app',
