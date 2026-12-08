@@ -28,6 +28,15 @@ describe('Bm25Retriever', () => {
     ['Trabalhou na Certsys?', 'certsys'],
     ['O que era o HelpTeen?', 'iniciacao-cientifica'],
     ['Onde ele estudou?', 'formacao'],
+    ['Ele fez algum app de telemedicina?', 'app-vexis'],
+    ['O que é o NrNow?', 'app-nrnow'],
+    ['Quais apps da Vexis ele publicou?', 'vexis'],
+    // perguntas em inglês
+    ['Which databases does he use?', 'stack-dados'],
+    ['Does he have microservices experience?', 'arquitetura-microsservicos'],
+    ['What did he do at Grendene?', 'grendene'],
+    ['Has he built any healthcare apps?', 'vexis'],
+    ['Where did he study?', 'formacao'],
   ])('"%s" → %s', (q, expected) => {
     expect(top(q)).toContain(expected);
   });

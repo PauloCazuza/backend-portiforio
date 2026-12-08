@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { knowledge } from 'src/rag/knowledge';
-import { ChatTurn, RagService } from 'src/rag/rag.service';
+import { ChatLang, ChatTurn, RagService } from 'src/rag/rag.service';
 
 const MAX_MESSAGE = 500;
 
@@ -39,10 +39,13 @@ export class ChatController {
   /** Chat com RAG sobre a base de conhecimento do Paulo. */
   @Post('chat')
   @HttpCode(200)
-  async chat(@Body() body: { message?: string; history?: ChatTurn[] }) {
+  async chat(
+    @Body() body: { message?: string; history?: ChatTurn[]; lang?: string },
+  ) {
     const message = validateMessage(body?.message);
     const history = Array.isArray(body?.history) ? body.history : [];
-    return this.rag.ask(message, history);
+    const lang: ChatLang = body?.lang === 'en' ? 'en' : 'pt';
+    return this.rag.ask(message, history, lang);
   }
 
   /** Lista os documentos da base (útil para depurar a recuperação). */

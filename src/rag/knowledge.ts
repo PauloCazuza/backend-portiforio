@@ -160,7 +160,7 @@ export const knowledge: KnowledgeDoc[] = [
       '2017-2019 monitor acadêmico na UVA; ' +
       '2018-2020 bolsista de iniciação científica (FUNCAP) criando o app HelpTeen; ' +
       '08/2020-06/2024 Grendene S/A, de Programador de Sistemas a Tech Lead de Soluções e Analista de Desenvolvimento Frontend; ' +
-      '06/2024-03/2025 Desenvolvedor Pleno na Certsys; depois disso, desenvolvimento dos apps oficiais da Prefeitura de Sobral publicados na App Store e no Google Play (MobSol, Adopet, CIP-TEA, CIP-FIBRO e IPTU Sobral).',
+      '06/2024-03/2025 Desenvolvedor Pleno na Certsys; depois disso, desenvolvimento dos apps oficiais da Prefeitura de Sobral publicados na App Store e no Google Play (MobSol, Adopet, CIP-TEA, CIP-FIBRO e IPTU Sobral) e dos apps da Vexis Tecnologia e Saúde (Vexis, Vexis Profissional, NrNow e NrNow Profissional).',
   },
   {
     id: 'monitoria',
@@ -310,6 +310,88 @@ export const knowledge: KnowledgeDoc[] = [
     content:
       'IPTU Sobral permite consultar imóveis, emitir DAMs e acompanhar pagamentos do IPTU de Sobral pelo celular, de forma simples e segura. ' +
       'App Store: https://apps.apple.com/br/app/iptu-sobral/id6761263497 · Google Play: https://play.google.com/store/apps/details?id=com.cotec.IPTUSobral',
+  },
+  {
+    id: 'vexis',
+    title: 'Apps da Vexis Tecnologia e Saúde',
+    tags: [
+      'vexis',
+      'vexis tecnologia e saúde',
+      'saúde',
+      'healthtech',
+      'telemedicina',
+      'nrnow',
+      'nr-1',
+      'apps publicados',
+      'atual',
+    ],
+    content:
+      'Paulo também desenvolveu e publicou os apps da Vexis Tecnologia e Saúde, empresa de tecnologia em saúde, na App Store e no Google Play. ' +
+      'São quatro apps em duas frentes: telemedicina (Vexis, para pacientes, e Vexis Profissional, para profissionais de saúde) ' +
+      'e saúde ocupacional (NrNow e NrNow Profissional, para gestão de riscos psicossociais em conformidade com a NR-1). ' +
+      'Com os 5 apps da Prefeitura de Sobral, são 9 apps publicados nas lojas.',
+  },
+  {
+    id: 'app-vexis',
+    title: 'Vexis (telemedicina para pacientes)',
+    tags: [
+      'vexis',
+      'telemedicina',
+      'consulta',
+      'médico',
+      'videochamada',
+      'vídeo',
+      'pix',
+      'receita',
+      'atestado',
+      'saúde',
+      'paciente',
+    ],
+    content:
+      'Vexis é um app de telemedicina para pacientes: consultas por videochamada agendadas ou imediatas (conectando a um clínico disponível em tempo real), ' +
+      'chat de triagem antes do atendimento, busca de profissionais por nome e especialidade, receitas, atestados, pedidos de exame e planos de tratamento em PDF, ' +
+      'pagamento por cartão de crédito (com cartões salvos) ou PIX, modo picture-in-picture e histórico de atendimentos. Publicado pela Vexis Tecnologia e Saúde. ' +
+      'App Store: https://apps.apple.com/br/app/vexis/id6756923378 · Google Play: https://play.google.com/store/apps/details?id=com.vexis.patient',
+  },
+  {
+    id: 'app-vexis-profissional',
+    title: 'Vexis Profissional (telemedicina para profissionais de saúde)',
+    tags: [
+      'vexis profissional',
+      'médico',
+      'profissional de saúde',
+      'agenda',
+      'videochamada',
+      'receita',
+      'atestado',
+      'recebimentos',
+      'telemedicina',
+      'saúde',
+    ],
+    content:
+      'Vexis Profissional é o app para médicos e profissionais de saúde atenderem pacientes por vídeo: agenda de horários, disponibilidade para consultas imediatas em tempo real, ' +
+      'chat de triagem, perfil com especialidades, emissão de receitas, atestados, solicitações de exame e planos de tratamento, mensagens em tempo real, histórico e acompanhamento de recebimentos. ' +
+      'App Store: https://apps.apple.com/br/app/vexis-profissional/id6756923357 · Google Play: https://play.google.com/store/apps/details?id=com.vexis.professional',
+  },
+  {
+    id: 'app-nrnow',
+    title: 'NrNow e NrNow Profissional (riscos psicossociais / NR-1)',
+    tags: [
+      'nrnow',
+      'nr-1',
+      'nr1',
+      'riscos psicossociais',
+      'saúde ocupacional',
+      'saúde mental',
+      'empresas',
+      'compliance',
+      'saúde',
+    ],
+    content:
+      'NrNow é o app mobile complementar de uma plataforma de diagnóstico, análise e gestão de riscos psicossociais nas empresas, em conformidade com a NR-1. ' +
+      'NrNow Profissional é o app exclusivo para os profissionais que atuam na plataforma. Ambos publicados pela Vexis Tecnologia e Saúde. ' +
+      'NrNow — App Store: https://apps.apple.com/br/app/nrnow/id6786725364 · Google Play: https://play.google.com/store/apps/details?id=com.guardachuva.NrNow. ' +
+      'NrNow Profissional — App Store: https://apps.apple.com/br/app/nrnow-profissional/id6786732938 · Google Play: https://play.google.com/store/apps/details?id=com.guardachuva.NrNowProfessional',
   },
   {
     id: 'projetos-privados',

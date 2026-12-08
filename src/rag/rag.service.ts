@@ -19,6 +19,8 @@ export interface RagAnswer {
   sources: { id: string; title: string }[];
 }
 
+export type ChatLang = 'pt' | 'en';
+
 const TOP_K = 4;
 const MAX_HISTORY = 8;
 
@@ -55,7 +57,7 @@ export class RagService {
     return docs.slice(0, TOP_K + 1);
   }
 
-  private systemPrompt(docs: KnowledgeDoc[]) {
+  private systemPrompt(docs: KnowledgeDoc[], lang: ChatLang) {
     const today = new Date();
     const birth = new Date(BIRTH_DATE + 'T12:00:00');
     let age = today.getFullYear() - birth.getFullYear();
@@ -71,7 +73,9 @@ export class RagService {
       `Hoje é ${today.toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' })}. Paulo tem ${age} anos.`,
       '',
       'Regras:',
-      '- Responda sempre na língua da pergunta (padrão: português do Brasil), falando de Paulo na terceira pessoa.',
+      lang === 'en'
+        ? '- O visitante está na versão em inglês do site: responda em inglês, a menos que a pergunta esteja claramente em outra língua. Fale de Paulo na terceira pessoa. Traduza as informações do contexto com naturalidade.'
+        : '- Responda sempre na língua da pergunta (padrão: português do Brasil), falando de Paulo na terceira pessoa.',
       '- Use SOMENTE as informações do CONTEXTO abaixo. Se a resposta não estiver lá, diga que não tem essa informação e sugira falar direto com o Paulo pelo e-mail prlopes_@hotmail.com.',
       '- Nunca invente empresas, clientes, datas, números ou tecnologias.',
       '- Projetos privados são confidenciais: fale apenas das tecnologias e tipos de arquitetura, nunca invente nomes de clientes ou detalhes de negócio.',
@@ -84,7 +88,11 @@ export class RagService {
     ].join('\n');
   }
 
-  async ask(question: string, history: ChatTurn[] = []): Promise<RagAnswer> {
+  async ask(
+    question: string,
+    history: ChatTurn[] = [],
+    lang: ChatLang = 'pt',
+  ): Promise<RagAnswer> {
     const cleanHistory = history
       .filter(
         (t) =>
@@ -102,7 +110,7 @@ export class RagService {
         temperature: 0.3,
         max_tokens: 500,
         messages: [
-          { role: 'system', content: this.systemPrompt(docs) },
+          { role: 'system', content: this.systemPrompt(docs, lang) },
           ...cleanHistory,
           { role: 'user', content: question },
         ],

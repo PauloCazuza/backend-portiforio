@@ -10,7 +10,10 @@ const STOPWORDS = new Set(
     'a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela para pra com sem ' +
     'e ou que se ao aos à às é ser foi sao são tem ter como qual quais quem onde quando ' +
     'ele ela eles elas seu sua seus suas dele dela isso isto esse essa este esta mais muito ja já ' +
-    'me te lhe voce você vc sobre tambem também nao não sim the of and to in is it what'
+    'me te lhe voce você vc sobre tambem também nao não sim ' +
+    // inglês
+    'the of and to in is it what which who whom does did do has have had he his him an are was were ' +
+    'at on for with about from this that these those you your can could would i my me any there'
   ).split(/\s+/),
 );
 
@@ -32,6 +35,32 @@ const SYNONYMS: [RegExp, string][] = [
   [/\bfirestore\b/g, ' firebase '],
   [/\bapps?\b|\baplicativos?\b/g, ' app '],
   [/\bcelular\b|\bsmartphone\b/g, ' mobile '],
+  // perguntas em inglês → termos da base (que está em português)
+  [/\bdatabases?\b/g, ' banco dados '],
+  [/\bcareer\b|\bwork history\b|\bjobs?\b/g, ' carreira experiencia '],
+  [/\bexperience\b|\bworked\b/g, ' experiencia '],
+  [/\bpublish(ed|es)?\b|\bshipped\b/g, ' publicado '],
+  [/\bstores?\b/g, ' loja '],
+  [
+    /\bhealth(care)?\b|\btele(medicine|health)\b|\bdoctors?\b/g,
+    ' saude telemedicina ',
+  ],
+  [
+    /\beducation\b|\bdegree\b|\buniversity\b|\bcollege\b|\bstud(y|ied|ies)\b/g,
+    ' formacao graduacao ',
+  ],
+  [/\bcontact\b|\breach\b|\bhire\b/g, ' contato '],
+  [/\bprivate\b|\bconfidential\b/g, ' privado confidencial '],
+  [/\barchitecture\b/g, ' arquitetura '],
+  [/\bleadership\b|\blead\b/g, ' lideranca '],
+  [/\bpapers?\b|\bpublications?\b|\bresearch\b/g, ' publicacoes pesquisa '],
+  [/\bcity( hall)?\b|\bgovernment\b/g, ' prefeitura '],
+  [/\bage\b|\bhow old\b|\bborn\b/g, ' idade nascimento '],
+  [/\bskills?\b|\btechnolog(y|ies)\b/g, ' stack tecnologia '],
+  [/\bcurrent(ly)?\b|\bnow\b|\btoday\b/g, ' atual hoje '],
+  [/\bmobility\b|\bbus(es)?\b/g, ' mobilidade onibus '],
+  [/\badopt(ion)?\b|\bpets?\b/g, ' adocao pet '],
+  [/\b(property )?tax\b/g, ' imposto '],
 ];
 
 // termos canônicos que não passam pelo "stemming" de plural
